@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="appTitle">Avatar Clone Pro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <h1 data-i18n="appHeader">Avatar Clone Pro</h1>
+        <p data-i18n="appSubheader">Telegram-first KI-Avatar Content Studio</p>
+      </div>
+      <div class="controls">
+        <label for="language-switch" data-i18n="languageLabel">Sprache</label>
+        <select id="language-switch">
+          <option value="de">Deutsch</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="channels-title">
+        <div class="panel-header">
+          <h2 id="channels-title" data-i18n="channelsTitle">Kanalausrichtung</h2>
+          <p data-i18n="channelsDescription">Wähle den Fokus für deinen Content.</p>
+        </div>
+        <div class="channel-selector">
+          <button class="channel-btn" data-channel="telegram">
+            <span data-i18n="channelTelegram">Telegram Broadcast</span>
+          </button>
+          <button class="channel-btn" data-channel="tiktok">
+            <span data-i18n="channelTiktok">TikTok Vertical</span>
+          </button>
+        </div>
+        <div class="channel-guidance">
+          <h3 data-i18n="channelGuidanceTitle">Guidelines</h3>
+          <ul id="channel-guidelines"></ul>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="avatar-config-title">
+        <div class="panel-header">
+          <h2 id="avatar-config-title" data-i18n="avatarConfigTitle">Avatar-Setup</h2>
+          <p data-i18n="avatarConfigDescription">Leg Stimme und Persona für deine KI fest.</p>
+        </div>
+        <form id="avatar-form" class="form-grid">
+          <label for="persona" data-i18n="personaLabel">Persona</label>
+          <select id="persona" name="persona">
+            <option value="coach" data-i18n="personaCoach">Growth Coach</option>
+            <option value="analyst" data-i18n="personaAnalyst">Daten-Analyst</option>
+            <option value="storyteller" data-i18n="personaStoryteller">Storyteller</option>
+          </select>
+
+          <label for="tone" data-i18n="toneLabel">Tonfall</label>
+          <select id="tone" name="tone">
+            <option value="direct" data-i18n="toneDirect">Direkt & Actionable</option>
+            <option value="friendly" data-i18n="toneFriendly">Locker & Nahbar</option>
+            <option value="expert" data-i18n="toneExpert">Fachlich & Präzise</option>
+          </select>
+
+          <label for="ctaStyle" data-i18n="ctaLabel">Call-to-Action</label>
+          <select id="ctaStyle" name="ctaStyle">
+            <option value="dm" data-i18n="ctaDm">Telegram DM Flow</option>
+            <option value="link" data-i18n="ctaLink">Link in Bio</option>
+            <option value="comment" data-i18n="ctaComment">Kommentar Keyword</option>
+          </select>
+        </form>
+        <div class="avatar-hints" id="avatar-hints"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="script-title">
+        <div class="panel-header">
+          <h2 id="script-title" data-i18n="scriptTitle">Content Composer</h2>
+          <p data-i18n="scriptDescription">Erstelle Snippets, bevor du generierst.</p>
+        </div>
+        <form id="content-form" class="form-grid">
+          <label for="hook" data-i18n="hookLabel">Hook</label>
+          <textarea id="hook" name="hook" rows="2" data-i18n-placeholder="hookPlaceholder" placeholder="Konzentriert den Pain-Point."></textarea>
+
+          <label for="insight" data-i18n="insightLabel">Kern-Insight</label>
+          <textarea id="insight" name="insight" rows="3" data-i18n-placeholder="insightPlaceholder" placeholder="Teile 1 Insight oder Framework."></textarea>
+
+          <label for="cta" data-i18n="ctaContentLabel">CTA</label>
+          <textarea id="cta" name="cta" rows="2" data-i18n-placeholder="ctaPlaceholder" placeholder="Sag exakt, was der nächste Schritt ist."></textarea>
+
+          <button type="button" id="preview-btn" class="primary" data-i18n="previewButton">Preview aktualisieren</button>
+        </form>
+        <div class="preview" aria-live="polite">
+          <h3 data-i18n="previewTitle">Preview</h3>
+          <article id="preview-content"></article>
+          <button type="button" id="generate-btn" class="secondary" data-i18n="generateButton">Video-Output simulieren</button>
+          <div id="generation-log" class="generation-log"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="challenge-title">
+        <div class="panel-header">
+          <h2 id="challenge-title" data-i18n="challengeTitle">Challenge</h2>
+          <p data-i18n="challengeDescription">Nutze Sprint-Formate für tägliches Posting.</p>
+        </div>
+        <div class="challenge-options">
+          <button class="challenge-btn" data-duration="7"><span data-i18n="challenge7">7 Tage Fokus</span></button>
+          <button class="challenge-btn" data-duration="15"><span data-i18n="challenge15">15 Tage Momentum</span></button>
+          <button class="challenge-btn" data-duration="30"><span data-i18n="challenge30">30 Tage Mastery</span></button>
+        </div>
+        <div class="challenge-progress" id="challenge-progress" aria-live="polite"></div>
+        <div class="challenge-actions">
+          <button type="button" id="log-progress" class="primary" data-i18n="logProgress">Heutigen Post markieren</button>
+          <button type="button" id="reset-progress" class="danger" data-i18n="resetProgress">Challenge zurücksetzen</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="distribution-title">
+        <div class="panel-header">
+          <h2 id="distribution-title" data-i18n="distributionTitle">Distribution & Automationen</h2>
+          <p data-i18n="distributionDescription">Definiere, wie dein Content weiterläuft.</p>
+        </div>
+        <form id="distribution-form" class="form-grid">
+          <label for="automation" data-i18n="automationLabel">Automation</label>
+          <select id="automation" name="automation">
+            <option value="manual" data-i18n="automationManual">Manuelle Veröffentlichung</option>
+            <option value="bot" data-i18n="automationBot">Telegram Bot Scheduler</option>
+            <option value="repurpose" data-i18n="automationRepurpose">TikTok Repurpose Reminder</option>
+          </select>
+
+          <label for="kpidefinition" data-i18n="kpiLabel">KPI</label>
+          <select id="kpidefinition" name="kpidefinition">
+            <option value="clicks" data-i18n="kpiClicks">Klicks auf Telegram CTA</option>
+            <option value="joins" data-i18n="kpiJoins">Neue Gruppeneintritte</option>
+            <option value="watch" data-i18n="kpiWatch">Watch-Through TikTok</option>
+          </select>
+        </form>
+        <div class="distribution-notes" id="distribution-notes"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <h3 data-i18n="omittedFeaturesTitle">Welche Features sind bewusst ausgelassen und warum</h3>
+      <ul>
+        <li data-i18n="omitted1">Komplexe Analytics entfallen zugunsten schneller MVP-Validierung.</li>
+        <li data-i18n="omitted2">Kein automatischer Upload – Fokus auf Content-Qualität statt Integrationen.</li>
+        <li data-i18n="omitted3">Keine Monetarisierungs-API – Monetarisierung läuft über Challenges & Community.</li>
+      </ul>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
